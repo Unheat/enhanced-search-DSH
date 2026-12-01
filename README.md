@@ -33,7 +33,37 @@ cd ~/.dsh/profiles/desktop
 pnpm add link:/path/to/enhanced-search-DSH
 ```
 
-> **New machine?** Those two commands are the whole restore: the pre-built `lib/` bundles ship in the repository, so no clone and no `pnpm build` are needed.
+### Method 3: Restore on a new machine
+
+Everything needed is in this repository, so a fresh machine is one install command plus a reload. No clone, no `pnpm install`, no `pnpm build`, nothing copied over by hand.
+
+1. **Install DSH** and check the version the plugin was built against (`dsh --version`; this fork is verified on DSH `0.2.2-rc.5`, minimum `0.1.2-rc.1`).
+2. **Install the plugin into the profile you actually launch**, pinned to the release:
+
+   ```bash
+   dsh plugin --profile desktop add github:Unheat/enhanced-search-DSH#v0.2.2
+   ```
+
+3. **Confirm it landed.** The dependency keeps the upstream package name — the host resolves its composition row by that exact name, so don't rename it:
+
+   ```bash
+   grep palette ~/.dsh/profiles/desktop/package.json
+   ls ~/.dsh/profiles/desktop/node_modules/@yunmin311/dsh-universal-palette/lib
+   ```
+
+   You should see `client.js` and `index.js` in `lib/`. If `lib/` is missing, you installed a pre-`v0.2.2` tag — those tags predate the committed bundles.
+4. **Reload DSH** (`Cmd + R`) so the profile picks up the new dependency.
+
+Nothing else travels between machines: search history lives in the browser's `localStorage`, and the profile `package.json` is the only file that records the plugin.
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| No palette after install | installed into a different profile than the one you launch | `dsh plugin --profile <name> add …` for the right profile |
+| Old behaviour after upgrading | pnpm caches git dependencies | `pnpm update @yunmin311/dsh-universal-palette` in the profile |
+| Package loads, no UI | host lacks the `conversation.hero.composer.dock` seat (stock `0.1.2-rc.1`) | Composer Search fails closed on Hero; use the global palette or a newer host |
+| `sessions.open is not a function` | build from before `0.2.1` | install `#v0.2.2` |
+
+Deviation for source work: Method 2 links your checkout, so after `git pull` run `pnpm build` — the profile reads `lib/` from your working tree, not from GitHub.
 
 Reload DSH (`Cmd + R` / `Ctrl + R`) and press `Cmd + K` (or `Cmd + Shift + K` / `Alt + Q`) or click the search icon in the sidebar or composer!
 

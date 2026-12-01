@@ -33,10 +33,30 @@ Universal Palette 为同一个搜索控制器提供两种呈现：有上下文�
 
 ## 快速开始
 
-```powershell
-dsh plugin --profile web add @yunmin311/dsh-universal-palette@0.2.1
-dsh --profile web
+预构建产物（`lib/client.js`、`lib/index.js`）已提交在仓库中，安装无需本地编译：
+
+```bash
+dsh plugin --profile desktop add github:Unheat/enhanced-search-DSH#v0.2.2
+dsh --profile desktop
 ```
+
+去掉 `#v0.2.2` 即跟踪 `main`；pnpm 会缓存 git 依赖，需执行 `pnpm update` 才能拉到新提交。
+
+## 换机器怎么恢复
+
+换机器只需一条安装命令加一次刷新：不用 clone、不用 `pnpm install`、不用 `pnpm build`，也不需要手工拷贝 `lib/`。
+
+```bash
+dsh --version                                              # 本分支验证于 0.2.2-rc.5，最低 0.1.2-rc.1
+dsh plugin --profile desktop add github:Unheat/enhanced-search-DSH#v0.2.2
+ls ~/.dsh/profiles/desktop/node_modules/@yunmin311/dsh-universal-palette/lib   # 应含 client.js 与 index.js
+```
+
+依赖名仍是上游的 `@yunmin311/dsh-universal-palette`，请勿改名：宿主按该名称解析 composition 行。若 `lib/` 为空，说明装的是 `v0.2.2` 之前的标签（那时尚未提交构建产物）。装好后重启 DSH，`Cmd + R` 刷新界面，`Cmd + K` 打开面板。
+
+机器之间不需要搬运任何状态：搜索历史存在浏览器 `localStorage`，唯一的安装记录是 profile 的 `package.json`。
+
+排错：装完没有面板，多半是装到了另一个 profile（用你实际启动的 `--profile` 名）；升级后行为没变，是 pnpm 的 git 缓存（在 profile 里 `pnpm update @yunmin311/dsh-universal-palette`）；改源码请走 README 的 Method 2 链接方式，`git pull` 后需 `pnpm build`。
 
 **Composer Search**
 
