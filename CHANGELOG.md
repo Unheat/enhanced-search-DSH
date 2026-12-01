@@ -2,6 +2,17 @@
 
 All notable changes to `@yunmin311/dsh-universal-palette`. Format follows Keep a Changelog; versions follow SemVer.
 
+## 0.2.2 — 2026-12-01
+
+Distribution release: installable from GitHub with no build step.
+
+- Pre-built bundles (`lib/client.js`, `lib/index.js`, `lib/index.d.ts`) are committed, so `github:Unheat/enhanced-search-DSH` installs a loadable plugin without running `pnpm build`.
+- Composer Search button toggles the Universal Palette and pre-fills the draft instead of falling through to native search.
+- Native sidebar search input is intercepted; matching upgraded to multi-token queries across session path and keywords.
+- ZCode-style command center: scope pills, search history chips, match highlighting.
+- Session rows navigate through `uiWorkspace.openSession`, replacing the broken `sessions.open` path.
+- `repository` / `homepage` / `bugs` metadata now points at this fork.
+
 ## 0.2.1 — 2026-09-14
 
 Hardening release (locked to `@deepseek-ai/dsh@0.1.2-rc.1` baseline, verified against `0.1.5-rc.1`):

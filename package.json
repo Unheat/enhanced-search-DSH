@@ -1,6 +1,6 @@
 {
   "name": "@yunmin311/dsh-universal-palette",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -93,11 +93,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yunmin311/dsh-universal-palette.git"
+    "url": "git+https://github.com/Unheat/enhanced-search-DSH.git"
   },
-  "homepage": "https://github.com/yunmin311/dsh-universal-palette#readme",
+  "homepage": "https://github.com/Unheat/enhanced-search-DSH#readme",
   "bugs": {
-    "url": "https://github.com/yunmin311/dsh-universal-palette/issues"
+    "url": "https://github.com/Unheat/enhanced-search-DSH/issues"
   },
   "keywords": [
     "deepseek",

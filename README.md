@@ -16,18 +16,14 @@ Pre-built bundles (`lib/client.js` and `lib/index.js`) are committed directly to
 
 ### Method 1: Install via GitHub URL (Recommended)
 
-Run in your DSH profile directory (e.g. `~/.dsh/profiles/desktop/`):
+Install straight into a DSH profile, pinned to a release tag:
 
 ```bash
-cd ~/.dsh/profiles/desktop
-pnpm add github:Unheat/enhanced-search-DSH
+dsh plugin --profile desktop add github:Unheat/enhanced-search-DSH#v0.2.2
 ```
 
-Then add or verify the dependency in `package.json`, or install directly via DSH CLI:
-
-```bash
-dsh plugin --profile desktop add github:Unheat/enhanced-search-DSH
-```
+By hand: `cd ~/.dsh/profiles/desktop && pnpm add github:Unheat/enhanced-search-DSH#v0.2.2`.
+Drop the `#v0.2.2` suffix to track `main`; pnpm caches git dependencies, so run `pnpm update` to pick up newer commits.
 
 ### Method 2: Local Clone Link
 
@@ -36,6 +32,8 @@ git clone https://github.com/Unheat/enhanced-search-DSH.git
 cd ~/.dsh/profiles/desktop
 pnpm add link:/path/to/enhanced-search-DSH
 ```
+
+> **New machine?** Those two commands are the whole restore: the pre-built `lib/` bundles ship in the repository, so no clone and no `pnpm build` are needed.
 
 Reload DSH (`Cmd + R` / `Ctrl + R`) and press `Cmd + K` (or `Cmd + Shift + K` / `Alt + Q`) or click the search icon in the sidebar or composer!
 
